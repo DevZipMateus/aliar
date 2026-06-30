@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aliar Instrumentação Industrial</title>
+  <meta name="description" content="Soluções completas em instrumentação industrial: sensores, transmissores, controladores e válvulas para os mercados químico, farmacêutico, alimentício e mais. Curitiba/PR.">
+  <meta property="og:title" content="Aliar Instrumentação Industrial">
+  <meta property="og:description" content="Soluções completas em instrumentação industrial: sensores, transmissores, controladores e válvulas. Excelência técnica e o melhor atendimento desde 1986. Curitiba/PR.">
+  <meta property="og:image" content="logo.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.aliarengenharia.com.br">
+  <link rel="icon" href="logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    :root {
+      --navy:      #0A1F44;
+      --navy-deep: #060E24;
+      --blue:      #1B5FC7;
+      --blue-mid:  #2E78E4;
+      --blue-light:#5A9EFF;
+      --sky:       #EEF4FF;
+      --sky-dark:  #DCE8FF;
+      --white:     #FFFFFF;
+      --text:      #1A2A4A;
+      --text-muted:#5E7490;
+      --border:    #C8D8F0;
+      --header-h:  80px;
+    }
+
+    body {
+      font-family: 'Open Sans', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.65;
+    }
+
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
+
+    h1, h2, h3, h4 { font-family: 'Montserrat', sans-serif; line-height: 1.2; }
+    h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 800; }
+    h2 { font-size: clamp(1.7rem, 3.5vw, 2.6rem); font-weight: 700; }
+    h3 { font-size: 1.18rem; font-weight: 600; }
+
+    .section-tag {
+      display: inline-block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.70rem; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--blue); background: rgba(27,95,199,0.10);
+      border: 1px solid rgba(27,95,199,0.25);
+      border-radius: 100px; padding: 4px 14px;
+      margin-bottom: 16px;
+    }
+    .section-tag--light {
+      color: var(--blue-light);
+      background: rgba(90,158,255,0.12);
+      border-color: rgba(90,158,255,0.30);
+    }
+
+    .sec-header { text-align: center; max-width: 620px; margin: 0 auto 56px; }
+    .sec-header p { margin-top: 14px; color: var(--text-muted); font-size: 1.02rem; }
+    .sec-header--light p { color: rgba(255,255,255,0.65); }
+    .sec-header--light h2 { color: var(--white); }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.88rem; font-weight: 700;
+      border-radius: 6px; padding: 12px 24px;
+      cursor: pointer; border: 2px solid transparent;
+      transition: background 0.22s, color 0.22s, border-color 0.22s, transform 0.18s, box-shadow 0.22s;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.18); }
+    .btn-blue {
+      background: var(--blue); color: var(--white); border-color: var(--blue);
+    }
+    .btn-blue:hover { background: var(--blue-mid); border-color: var(--blue-mid); }
+    .btn-outline-white {
+      background: rgba(255,255,255,0.10); color: var(--white);
+      border-color: rgba(255,255,255,0.50);
+    }
+    .btn-outline-white:hover {
+      background: rgba(255,255,255,0.22); border-color: rgba(255,255,255,0.80);
+    }
+    .btn-outline-blue {
+      background: transparent; color: var(--blue); border-color: var(--blue);
+    }
+    .btn-outline-blue:hover { background: var(--blue); color: var(--white); }
+
+    /* Reveal animation */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ===== HEADER ===== */
+    #header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      height: var(--header-h);
+      background: rgba(10,31,68,0.97);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      transition: box-shadow 0.3s;
+    }
+    #header.scrolled { box-shadow: 0 4px 24px rgba(0,0,0,0.35); }
+
+    .header-inner {
+      max-width: 1160px; margin: 0 auto; padding: 0 28px;
+      height: 100%; display: flex; align-items: center; gap: 32px;
+    }
+
+    .header-logo img { height: 56px; width: auto; }
+
+    .nav {
+      display: flex; align-items: center; gap: 4px;
+      margin-left: auto;
+    }
+    .nav-link {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.82rem; font-weight: 600; letter-spacing: 0.04em;
+      color: rgba(255,255,255,0.75);
+      padding: 6px 12px; border-radius: 4px;
+      transition: color 0.2s, background 0.2s;
+    }
+    .nav-link:hover, .nav-link.active {
+      color: var(--white); background: rgba(255,255,255,0.08);
+    }
+
+    .header-cta {
+      margin-left: 8px; padding: 10px 20px;
+      font-size: 0.82rem;
+    }
+
+    .menu-toggle {
+      display: none; flex-direction: column; justify-content: center;
+      gap: 5px; width: 36px; height: 36px;
+      background: none; border: none; cursor: pointer; margin-left: auto;
+    }
+    .menu-toggle span {
+      display: block; height: 2px; background: var(--white);
+      border-radius: 2px; transition: transform 0.28s, opacity 0.28s;
+    }
+    .menu-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .menu-toggle.open span:nth-child(2) { opacity: 0; }
+    .menu-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    #mobile-menu {
+      display: none;
+      position: fixed; top: var(--header-h); left: 0; right: 0;
+      background: var(--navy-deep);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      z-index: 190; padding: 20px 28px 28px;
+    }
+    #mobile-menu.open { display: block; }
+    #mobile-menu .nav-link {
+      display: block; padding: 12px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      font-size: 0.95rem; color: rgba(255,255,255,0.80);
+    }
+    #mobile-menu .nav-link:last-of-type { border-bottom: none; }
+    #mobile-menu .btn { margin-top: 16px; width: 100%; justify-content: center; }
+
+    /* ===== HERO ===== */
+    #inicio {
+      min-height: 100vh;
+      padding: calc(var(--header-h) + 90px) 0 120px;
+      position: relative; overflow: hidden;
+      background-image: url('img_hero.jpg');
+      background-size: cover; background-position: center 40%;
+      display: flex; align-items: center;
+    }
+    #inicio::before {
+      content: ''; position: absolute; inset: 0; z-index: 0;
+      background: linear-gradient(120deg, rgba(10,31,68,0.93) 0%, rgba(27,95,199,0.72) 100%);
+    }
+    #inicio .container { position: relative; z-index: 1; }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--blue-light);
+      background: rgba(90,158,255,0.12);
+      border: 1px solid rgba(90,158,255,0.35);
+      border-radius: 100px; padding: 5px 14px;
+      margin-bottom: 20px;
+    }
+    .hero-badge-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--blue-light); flex-shrink: 0;
+    }
+
+    .hero-content { max-width: 680px; }
+    .hero-content h1 { color: var(--white); margin-bottom: 18px; }
+    .hero-content h2 {
+      font-size: clamp(1.05rem, 2.2vw, 1.30rem);
+      font-weight: 400; font-family: 'Open Sans', sans-serif;
+      color: rgba(255,255,255,0.78); line-height: 1.65;
+      margin-bottom: 14px;
+    }
+    .hero-slogan {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.92rem; font-weight: 700;
+      color: var(--blue-light); letter-spacing: 0.02em;
+      font-style: italic; margin-bottom: 36px;
+    }
+
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    /* Stats bar */
+    .hero-stats {
+      position: absolute; bottom: 0; left: 0; right: 0; z-index: 1;
+      background: rgba(6,14,36,0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid rgba(255,255,255,0.10);
+    }
+    .hero-stats-inner {
+      max-width: 1160px; margin: 0 auto; padding: 0 28px;
+      display: flex; align-items: stretch;
+    }
+    .stat-item {
+      flex: 1; padding: 20px 28px; text-align: center;
+      border-right: 1px solid rgba(255,255,255,0.10);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.8rem; font-weight: 800; color: var(--white);
+      line-height: 1; display: block;
+    }
+    .stat-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.68rem; font-weight: 600; letter-spacing: 0.12em;
+      text-transform: uppercase; color: rgba(255,255,255,0.50);
+      margin-top: 5px; display: block;
+    }
+
+    /* ===== SOBRE ===== */
+    #sobre { padding: 100px 0; background: var(--white); }
+
+    .sobre-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px; align-items: center;
+    }
+    .sobre-text .section-tag { display: block; width: fit-content; }
+    .sobre-text h2 { margin-bottom: 22px; }
+    .sobre-text p { color: var(--text-muted); line-height: 1.80; margin-bottom: 18px; }
+    .sobre-text p:last-child { margin-bottom: 0; }
+    .sobre-text strong { color: var(--text); }
+
+    .sobre-img-wrap {
+      position: relative; border-radius: 4px; overflow: visible;
+    }
+    .sobre-img-wrap img {
+      width: 100%; height: 440px; object-fit: cover;
+      border-radius: 4px; display: block;
+      box-shadow: 0 20px 60px rgba(10,31,68,0.18);
+    }
+    .sobre-img-wrap::after {
+      content: ''; position: absolute;
+      bottom: -18px; left: -18px; right: 18px; top: 18px;
+      border: 2px solid rgba(27,95,199,0.25);
+      border-radius: 4px; z-index: -1;
+      pointer-events: none;
+    }
+
+    .sobre-features {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 14px; margin-top: 28px;
+    }
+    .sobre-feat {
+      display: flex; align-items: flex-start; gap: 10px;
+    }
+    .sobre-feat-icon {
+      width: 22px; height: 22px; flex-shrink: 0;
+      color: var(--blue); margin-top: 2px;
+    }
+    .sobre-feat span {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.82rem; font-weight: 600; color: var(--text);
+      line-height: 1.35;
+    }
+
+    /* ===== MVV ===== */
+    #missao {
+      padding: 100px 0;
+      position: relative; overflow: hidden;
+      background-image: url('img_missao.jpg');
+      background-size: cover; background-position: center 55%;
+    }
+    #missao::before {
+      content: ''; position: absolute; inset: 0;
+      background: rgba(10,31,68,0.87); z-index: 0;
+    }
+    #missao .container { position: relative; z-index: 1; }
+
+    .mv-cards {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 28px; margin-bottom: 48px;
+    }
+    .mv-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: 6px; padding: 36px 32px;
+      border-top: 3px solid var(--blue);
+      transition: background 0.25s, border-color 0.25s;
+    }
+    .mv-card:hover {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(255,255,255,0.16);
+      border-top-color: var(--blue-mid);
+    }
+    .mv-card-icon {
+      width: 44px; height: 44px; margin-bottom: 18px;
+      color: var(--blue-light);
+    }
+    .mv-card h3 { color: var(--white); margin-bottom: 12px; font-size: 1.20rem; }
+    .mv-card p { color: rgba(255,255,255,0.62); font-size: 0.92rem; line-height: 1.75; }
+
+    .valores-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.70rem; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--blue-light); margin-bottom: 20px; text-align: center;
+    }
+    .valores-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px;
+    }
+    .valor-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 6px; padding: 22px 16px;
+      text-align: center;
+      transition: background 0.22s, transform 0.22s;
+    }
+    .valor-card:hover {
+      background: rgba(255,255,255,0.09); transform: translateY(-3px);
+    }
+    .valor-card-icon { color: var(--blue-light); margin: 0 auto 12px; width: 28px; height: 28px; }
+    .valor-card h4 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem; font-weight: 700; color: var(--white);
+      line-height: 1.30; margin-bottom: 6px;
+    }
+    .valor-card p { font-size: 0.74rem; color: rgba(255,255,255,0.48); line-height: 1.50; }
+
+    /* ===== PRODUTOS ===== */
+    #produtos {
+      padding: 100px 0;
+      position: relative; overflow: hidden;
+      background-image: url('img_produtos.jpg');
+      background-size: cover; background-position: center 30%;
+    }
+    #produtos::before {
+      content: ''; position: absolute; inset: 0;
+      background: rgba(238,244,255,0.93); z-index: 0;
+    }
+    #produtos .container { position: relative; z-index: 1; }
+
+    .produtos-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+    }
+    .produto-card {
+      background: var(--white); border-radius: 6px;
+      padding: 32px 24px; border: 1px solid var(--border);
+      transition: transform 0.22s, box-shadow 0.22s, border-color 0.22s;
+    }
+    .produto-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 40px rgba(10,31,68,0.12);
+      border-color: rgba(27,95,199,0.35);
+    }
+    .prod-icon {
+      width: 52px; height: 52px; border-radius: 12px;
+      background: rgba(27,95,199,0.10);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 18px; color: var(--blue);
+    }
+    .produto-card h3 { font-size: 0.98rem; margin-bottom: 8px; color: var(--text); }
+    .produto-card p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.65; }
+
+    /* ===== SERVIÇOS ===== */
+    #servicos {
+      padding: 100px 0;
+      position: relative; overflow: hidden;
+      background-image: url('img_servicos.jpg');
+      background-size: cover; background-position: center;
+      color: var(--white);
+    }
+    #servicos::before {
+      content: ''; position: absolute; inset: 0;
+      background: rgba(10,31,68,0.90); z-index: 0;
+    }
+    #servicos .container { position: relative; z-index: 1; }
+
+    .servicos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .servico-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 6px; padding: 36px 28px;
+      transition: background 0.25s, transform 0.22s;
+    }
+    .servico-card:hover {
+      background: rgba(255,255,255,0.12); transform: translateY(-4px);
+    }
+    .serv-icon {
+      width: 52px; height: 52px; margin-bottom: 20px;
+      background: rgba(90,158,255,0.15);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--blue-light);
+    }
+    .servico-card h3 { color: var(--white); margin-bottom: 12px; }
+    .servico-card p { color: rgba(255,255,255,0.62); font-size: 0.90rem; line-height: 1.70; }
+    .servico-card .serv-partner {
+      display: inline-block; margin-top: 16px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em;
+      color: var(--blue-light); text-transform: uppercase;
+    }
+
+    /* ===== MERCADOS ===== */
+    #mercados {
+      padding: 100px 0;
+      position: relative; overflow: hidden;
+      background-image: url('img_mercados.jpg');
+      background-size: cover; background-position: center;
+    }
+    #mercados::before {
+      content: ''; position: absolute; inset: 0;
+      background: rgba(6,14,36,0.88); z-index: 0;
+    }
+    #mercados .container { position: relative; z-index: 1; }
+
+    .mercados-grid {
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 14px;
+    }
+    .mercado-item {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 8px; padding: 24px 14px;
+      text-align: center;
+      transition: background 0.22s, transform 0.22s, border-color 0.22s;
+      cursor: default;
+    }
+    .mercado-item:hover {
+      background: rgba(27,95,199,0.18);
+      border-color: rgba(27,95,199,0.40);
+      transform: translateY(-3px);
+    }
+    .mercado-icon {
+      width: 36px; height: 36px; margin: 0 auto 12px;
+      color: var(--blue-light);
+    }
+    .mercado-item span {
+      display: block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.74rem; font-weight: 700;
+      color: rgba(255,255,255,0.80); letter-spacing: 0.04em;
+    }
+
+    /* ===== CONTATO ===== */
+    #contato { padding: 100px 0; background: var(--sky); }
+
+    .contato-grid {
+      display: grid; grid-template-columns: 1fr 1.4fr; gap: 60px; align-items: start;
+    }
+    .contato-info h2 { margin-bottom: 8px; }
+    .contato-info > p { color: var(--text-muted); margin-bottom: 36px; font-size: 0.96rem; }
+
+    .c-items { display: flex; flex-direction: column; gap: 18px; }
+    .c-item {
+      display: flex; align-items: flex-start; gap: 16px;
+      background: var(--white); border-radius: 6px;
+      padding: 18px 20px; border: 1px solid var(--border);
+    }
+    .c-icon {
+      width: 40px; height: 40px; border-radius: 8px; flex-shrink: 0;
+      background: rgba(27,95,199,0.10);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--blue); margin-top: 1px;
+    }
+    .c-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--text-muted); display: block; margin-bottom: 3px;
+    }
+    .c-val { font-size: 0.90rem; color: var(--text); font-weight: 500; }
+    .c-val small { display: block; color: var(--text-muted); font-size: 0.82rem; font-weight: 400; margin-top: 2px; }
+    .c-val a { color: var(--blue); }
+    .c-val a:hover { text-decoration: underline; }
+
+    .contato-social {
+      display: flex; gap: 10px; margin-top: 24px;
+    }
+    .social-link {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 6px; padding: 10px 16px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem; font-weight: 700; color: var(--text);
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+    }
+    .social-link:hover { background: var(--blue); color: var(--white); border-color: var(--blue); }
+
+    .contato-map { border-radius: 6px; overflow: hidden; box-shadow: 0 8px 32px rgba(10,31,68,0.14); }
+    .contato-map iframe {
+      width: 100%; height: 460px; border: none; display: block;
+    }
+
+    /* ===== FOOTER ===== */
+    #footer { background: var(--navy-deep); padding: 60px 0 0; }
+
+    .footer-top {
+      display: flex; gap: 60px; align-items: flex-start;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .footer-brand { flex: 0 0 220px; }
+    .footer-brand img { height: 50px; margin-bottom: 16px; }
+    .footer-brand p {
+      font-size: 0.82rem; color: rgba(255,255,255,0.45); line-height: 1.70;
+    }
+
+    .footer-links { display: flex; gap: 60px; flex: 1; }
+    .footer-col h4 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.70rem; font-weight: 700; letter-spacing: 0.14em;
+      text-transform: uppercase; color: rgba(255,255,255,0.40);
+      margin-bottom: 16px;
+    }
+    .footer-col a {
+      display: block; font-size: 0.84rem;
+      color: rgba(255,255,255,0.62);
+      padding: 4px 0;
+      transition: color 0.2s;
+    }
+    .footer-col a:hover { color: var(--white); }
+    .footer-col p { font-size: 0.84rem; color: rgba(255,255,255,0.50); line-height: 1.70; }
+
+    .footer-bottom {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 0; gap: 16px;
+    }
+    .footer-copy { font-size: 0.78rem; color: rgba(255,255,255,0.35); }
+    .footer-cnpj { font-size: 0.72rem; color: rgba(255,255,255,0.28); }
+
+    /* ===== WA FLOAT ===== */
+    #wa-float {
+      position: fixed; bottom: 28px; right: 28px; z-index: 500;
+      width: 56px; height: 56px; border-radius: 50%;
+      background: #25D366; color: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 16px rgba(37,211,102,0.40);
+      transition: background 0.2s, box-shadow 0.2s;
+    }
+    #wa-float:hover {
+      background: #1EBC5C;
+      box-shadow: 0 6px 22px rgba(37,211,102,0.55);
+    }
+    #wa-float svg { width: 28px; height: 28px; }
+
+    /* ===== RESPONSIVE ===== */
+
+    /* ── 1024px: tablet landscape / laptop pequeno ── */
+    @media (max-width: 1024px) {
+      .produtos-grid { grid-template-columns: repeat(3, 1fr); }
+      .valores-grid  { grid-template-columns: repeat(3, 1fr); }
+      .mercados-grid { grid-template-columns: repeat(4, 1fr); }
+      .contato-grid  { grid-template-columns: 1fr 1fr; gap: 40px; }
+      .footer-links  { gap: 36px; }
+    }
+
+    /* ── 900px: nav colapsa / tablet retrato ── */
+    @media (max-width: 900px) {
+      /* Header */
+      .nav, .header-cta { display: none; }
+      .menu-toggle { display: flex; }
+      .header-inner { padding: 0 20px; }
+      .header-logo img { height: 46px; }
+
+      /* Hero — stats 2×2 (~84px × 2 linhas = ~168px) */
+      #inicio { padding: calc(var(--header-h) + 56px) 0 210px; }
+      .hero-content { max-width: 100%; }
+      .hero-stats-inner { flex-wrap: wrap; }
+      .stat-item {
+        flex: none; width: 50%; border-right: none;
+        border-bottom: 1px solid rgba(255,255,255,0.10);
+      }
+      .stat-item:nth-child(odd)  { border-right: 1px solid rgba(255,255,255,0.10); }
+      .stat-item:nth-child(3),
+      .stat-item:nth-child(4)    { border-bottom: none; }
+
+      /* Sobre */
+      .sobre-grid { grid-template-columns: 1fr; gap: 36px; }
+      .sobre-img-wrap img { height: 280px; }
+      .sobre-img-wrap::after { display: none; }
+
+      /* MVV */
+      .mv-cards { grid-template-columns: 1fr; gap: 20px; }
+      .valores-grid { grid-template-columns: repeat(3, 1fr); }
+
+      /* Serviços */
+      .servicos-grid { grid-template-columns: 1fr; }
+
+      /* Mercados */
+      .mercados-grid { grid-template-columns: repeat(4, 1fr); }
+
+      /* Contato */
+      .contato-grid { grid-template-columns: 1fr; gap: 36px; }
+      .contato-map iframe { height: 320px; }
+
+      /* Footer */
+      .footer-top { flex-direction: column; gap: 32px; }
+      .footer-brand { flex: none; }
+      .footer-links { gap: 40px; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; gap: 6px; }
+    }
+
+    /* ── 768px: tablet pequeno / telefone grande ── */
+    @media (max-width: 768px) {
+      #inicio { padding: calc(var(--header-h) + 44px) 0 210px; }
+
+      h2 { font-size: 1.55rem; }
+      .sec-header { margin-bottom: 40px; }
+      .sec-header p { font-size: 0.94rem; }
+
+      .produtos-grid { grid-template-columns: repeat(2, 1fr); }
+      .valores-grid  { grid-template-columns: repeat(2, 1fr); }
+      .valores-grid .valor-card:last-child:nth-child(odd) {
+        grid-column: 1 / -1; max-width: 260px; margin: 0 auto;
+      }
+      .mercados-grid { grid-template-columns: repeat(3, 1fr); }
+      .sobre-features { grid-template-columns: 1fr; }
+      .footer-links  { gap: 24px; flex-wrap: wrap; }
+      .footer-col    { min-width: 130px; }
+    }
+
+    /* ── 640px: telefone paisagem / telefone grande retrato ── */
+    @media (max-width: 640px) {
+      .container { padding: 0 18px; }
+      #sobre, #missao, #produtos, #servicos, #mercados, #contato { padding: 64px 0; }
+      .sec-header { margin-bottom: 32px; }
+
+      /* Hero — stats 4×1 (~72px × 4 = ~288px) */
+      #inicio { padding: calc(var(--header-h) + 36px) 0 330px; }
+      .hero-badge { font-size: 0.64rem; letter-spacing: 0.10em; padding: 4px 11px; }
+      .hero-content h1 { font-size: clamp(1.85rem, 7.5vw, 2.8rem); }
+      .hero-content h2 { font-size: 0.96rem; }
+      .hero-slogan { font-size: 0.84rem; margin-bottom: 28px; }
+      .hero-btns { flex-direction: column; }
+      .hero-btns .btn { width: 100%; justify-content: center; }
+
+      /* Stats: empilhar */
+      .stat-item {
+        width: 100% !important;
+        border-right: none !important;
+        border-bottom: 1px solid rgba(255,255,255,0.10) !important;
+        padding: 16px 20px;
+      }
+      .stat-item:last-child { border-bottom: none !important; }
+      .stat-num { font-size: 1.60rem; }
+
+      /* Grids */
+      .produtos-grid { grid-template-columns: repeat(2, 1fr); }
+      .valores-grid  { grid-template-columns: repeat(2, 1fr); }
+      .valores-grid .valor-card:last-child:nth-child(odd) {
+        grid-column: 1 / -1; max-width: 260px; margin: 0 auto;
+      }
+      .mercados-grid { grid-template-columns: repeat(2, 1fr); }
+
+      /* Cards */
+      .mv-card      { padding: 28px 22px; }
+      .produto-card { padding: 26px 20px; }
+      .servico-card { padding: 30px 22px; }
+
+      /* Footer */
+      .footer-links { flex-direction: column; gap: 24px; }
+    }
+
+    /* ── 480px: telefone retrato médio ── */
+    @media (max-width: 480px) {
+      :root { --header-h: 70px; }
+      .container { padding: 0 16px; }
+      #sobre, #missao, #produtos, #servicos, #mercados, #contato { padding: 56px 0; }
+      .sec-header { margin-bottom: 26px; }
+
+      /* Hero — stats 4×1, itens menores */
+      #inicio { padding: calc(var(--header-h) + 30px) 0 298px; }
+      .stat-item  { padding: 14px 16px; }
+      .stat-num   { font-size: 1.44rem; }
+      .stat-label { font-size: 0.64rem; }
+
+      /* Typography */
+      h2 { font-size: 1.44rem; }
+      h3 { font-size: 1.02rem; }
+      .hero-content h2 { font-size: 0.92rem; }
+      .sec-header p { font-size: 0.88rem; }
+
+      /* Produtos: 1 col a partir daqui */
+      .produtos-grid { grid-template-columns: 1fr; }
+      .valores-grid  { grid-template-columns: 1fr; }
+      .valores-grid .valor-card:last-child:nth-child(odd) {
+        grid-column: auto; max-width: none; margin: 0;
+      }
+      .mercados-grid { grid-template-columns: repeat(2, 1fr); }
+
+      /* Cards */
+      .mv-card      { padding: 24px 20px; }
+      .produto-card { padding: 24px 18px; }
+      .servico-card { padding: 26px 20px; }
+      .c-item       { padding: 14px 16px; gap: 12px; }
+      .c-icon       { width: 36px; height: 36px; flex-shrink: 0; }
+
+      /* Mapa e footer */
+      .contato-map iframe { height: 250px; }
+      .footer-brand img   { height: 42px; }
+      .footer-copy { font-size: 0.74rem; }
+    }
+
+    /* ── 375px: telefone pequeno (iPhone SE, Galaxy budget) ── */
+    @media (max-width: 375px) {
+      .container { padding: 0 14px; }
+      #sobre, #missao, #produtos, #servicos, #mercados, #contato { padding: 48px 0; }
+
+      /* Hero — stats 4×1, ainda menores */
+      #inicio { padding: calc(var(--header-h) + 24px) 0 275px; }
+      .hero-badge { font-size: 0.58rem; padding: 3px 9px; letter-spacing: 0.08em; }
+      .hero-content h1 { font-size: 1.78rem; }
+      .hero-slogan { font-size: 0.76rem; }
+      .stat-item  { padding: 12px 14px; }
+      .stat-num   { font-size: 1.28rem; }
+
+      h2 { font-size: 1.34rem; }
+      h3 { font-size: 0.98rem; }
+      .sec-header { margin-bottom: 22px; }
+      .sec-header p { font-size: 0.84rem; }
+
+      .mv-card      { padding: 20px 16px; }
+      .mv-card p    { font-size: 0.86rem; line-height: 1.65; }
+      .produto-card { padding: 20px 14px; }
+      .prod-icon    { width: 44px; height: 44px; }
+      .servico-card { padding: 22px 16px; }
+      .servico-card p { font-size: 0.86rem; }
+      .mercado-item { padding: 18px 10px; }
+      .mercado-icon { width: 30px; height: 30px; }
+      .c-item { padding: 12px 12px; gap: 10px; }
+      .c-val  { font-size: 0.84rem; }
+      .c-label { font-size: 0.64rem; }
+
+      .contato-map iframe { height: 220px; }
+      .footer-brand img   { height: 38px; }
+      .footer-copy { font-size: 0.70rem; }
+    }
+
+    /* ── 320px: telefones muito pequenos ── */
+    @media (max-width: 320px) {
+      .container { padding: 0 12px; }
+      #sobre, #missao, #produtos, #servicos, #mercados, #contato { padding: 44px 0; }
+
+      #inicio { padding: calc(var(--header-h) + 18px) 0 255px; }
+      .hero-badge { display: none; }
+      .hero-content h1 { font-size: 1.60rem; }
+      .hero-content h2 { font-size: 0.87rem; }
+      .hero-slogan { display: none; }
+      .stat-item  { padding: 10px 12px; }
+      .stat-num   { font-size: 1.14rem; }
+      .stat-label { font-size: 0.58rem; letter-spacing: 0.08em; }
+
+      h2 { font-size: 1.22rem; }
+      h3 { font-size: 0.94rem; }
+
+      .mv-card      { padding: 18px 14px; }
+      .mv-card h3   { font-size: 1.0rem; }
+      .mv-card p    { font-size: 0.82rem; }
+      .produto-card { padding: 18px 12px; }
+      .servico-card { padding: 18px 14px; }
+      .mercado-item { padding: 14px 8px; }
+      .c-item       { padding: 11px 12px; }
+      .contato-map iframe { height: 200px; }
+
+      .footer-links { gap: 20px; }
+      .footer-copy  { font-size: 0.65rem; }
+    }
+
+    /* Desativa hover transforms em touch */
+    @media (hover: none) {
+      .produto-card:hover, .servico-card:hover,
+      .valor-card:hover, .mercado-item:hover { transform: none; }
+    }
+
+    /* ===== EFEITOS ===== */
+
+    /* Shimmer na section-tag */
+    .section-tag { position: relative; overflow: hidden; }
+    .section-tag::after {
+      content: ''; position: absolute; top: 0; left: -80%;
+      width: 50%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+      animation: tagShimmer 4s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes tagShimmer {
+      0%    { left: -80%; }
+      55%, 100% { left: 140%; }
+    }
+
+    /* Cursor glow */
+    #cursor-glow {
+      position: fixed; width: 420px; height: 420px; border-radius: 50%;
+      pointer-events: none; z-index: 1;
+      background: radial-gradient(circle, rgba(27,95,199,0.08) 0%, transparent 65%);
+      transform: translate(-50%, -50%);
+      will-change: left, top; left: -210px; top: -210px;
+    }
+
+    /* Ícones nos cards — micro-pulse no hover */
+    .prod-icon { transition: background 0.25s, transform 0.25s; }
+    .produto-card:hover .prod-icon {
+      transform: scale(1.12);
+      background: rgba(27,95,199,0.20);
+    }
+    .serv-icon { transition: background 0.25s, transform 0.25s; }
+    .servico-card:hover .serv-icon {
+      transform: scale(1.12);
+      background: rgba(90,158,255,0.22);
+    }
+    .mercado-icon { transition: transform 0.25s; }
+    .mercado-item:hover .mercado-icon { transform: scale(1.14) translateY(-2px); }
+
+    /* Stats counter pop */
+    @keyframes numPop {
+      0%   { transform: scale(1); }
+      50%  { transform: scale(1.16); }
+      100% { transform: scale(1); }
+    }
+    .stat-num.counted { animation: numPop 0.42s cubic-bezier(0.4, 0, 0.2, 1); }
+
+    /* Glow azul sutil no hover dos cards */
+    .produto-card { box-shadow: 0 0 0 rgba(27,95,199,0); }
+    .produto-card:hover { box-shadow: 0 16px 40px rgba(10,31,68,0.12), 0 0 0 1px rgba(27,95,199,0.18); }
+  </style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header id="header">
+  <div class="header-inner">
+    <a href="#inicio" class="header-logo">
+      <img src="logo.png" alt="Logo Aliar Instrumentação Industrial" height="56">
+    </a>
+    <nav class="nav" aria-label="Navegação principal">
+      <a href="#inicio"   class="nav-link active">Início</a>
+      <a href="#sobre"    class="nav-link">Sobre</a>
+      <a href="#produtos" class="nav-link">Produtos</a>
+      <a href="#servicos" class="nav-link">Serviços</a>
+      <a href="#mercados" class="nav-link">Mercados</a>
+      <a href="#contato"  class="nav-link">Contato</a>
+    </nav>
+    <a href="mailto:bruna@aliarengenharia.com.br" class="btn btn-blue header-cta">
+      Fale Conosco
+    </a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile menu -->
+<div id="mobile-menu" role="navigation" aria-label="Menu mobile" aria-hidden="true">
+  <a href="#inicio"   class="nav-link">Início</a>
+  <a href="#sobre"    class="nav-link">Sobre</a>
+  <a href="#produtos" class="nav-link">Produtos</a>
+  <a href="#servicos" class="nav-link">Serviços</a>
+  <a href="#mercados" class="nav-link">Mercados</a>
+  <a href="#contato"  class="nav-link">Contato</a>
+  <a href="mailto:bruna@aliarengenharia.com.br" class="btn btn-blue">Fale Conosco</a>
+</div>
+
+<!-- ===== HERO ===== -->
+<section id="inicio" aria-label="Início">
+  <div class="container">
+    <div class="hero-content reveal">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        Fundada em 1986 · Curitiba/PR
+      </div>
+      <h1>Aliar<br>Instrumentação Industrial</h1>
+      <h2>Soluções completas em instrumentação para garantir a precisão, confiabilidade e eficiência dos seus processos industriais.</h2>
+      <p class="hero-slogan">"Nosso melhor produto é o nosso atendimento!"</p>
+      <div class="hero-btns">
+        <a href="https://wa.me/5541999999999" class="btn btn-blue" target="_blank" rel="noopener">
+          <!-- WhatsApp icon -->
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+          Fale pelo WhatsApp
+        </a>
+        <a href="mailto:bruna@aliarengenharia.com.br" class="btn btn-outline-white">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/>
+          </svg>
+          Enviar e-mail
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-stats" role="region" aria-label="Indicadores">
+    <div class="hero-stats-inner">
+      <div class="stat-item">
+        <span class="stat-num" data-target="40" data-suffix="+">40+</span>
+        <span class="stat-label">Anos de mercado</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num" data-target="7">7</span>
+        <span class="stat-label">Setores industriais</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">1986</span>
+        <span class="stat-label">Ano de fundação</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">CWB</span>
+        <span class="stat-label">Curitiba / PR</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SOBRE ===== -->
+<section id="sobre" aria-label="Sobre a empresa">
+  <div class="container">
+    <div class="sobre-grid">
+      <div class="sobre-img-wrap reveal">
+        <img src="img_sobre.jpg" alt="Engenheiros da Aliar em campo industrial" loading="lazy">
+      </div>
+      <div class="sobre-text reveal">
+        <span class="section-tag">Nossa história</span>
+        <h2>Quatro décadas de precisão e parceria</h2>
+        <p>Fundada em <strong>6 de janeiro de 1986</strong> na cidade de Curitiba, a Aliar nasceu da visão técnica de dois engenheiros que identificaram uma necessidade clara do mercado industrial: a demanda por serviços altamente qualificados com flexibilidade e respostas rápidas.</p>
+        <p>Com esse diagnóstico, iniciamos nossas operações focados na <strong>quarteirização de serviços</strong>, conectando empresas aos melhores especialistas de cada área. Ao longo dos anos, expandimos nossa atuação para a <strong>terceirização direta</strong>, assumindo de ponta a ponta a responsabilidade técnica das demandas de nossos clientes.</p>
+        <p>Paralelamente, desenvolvemos uma sólida rede de parceiros na <strong>distribuição de materiais de instrumentação</strong>, garantindo componentes de alta qualidade para o setor. Hoje, o nome <em>Aliar</em> é sinônimo de confiança — seu aliado estratégico em instrumentação e engenharia.</p>
+        <div class="sobre-features">
+          <div class="sobre-feat">
+            <svg class="sobre-feat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Atendimento especializado e ágil</span>
+          </div>
+          <div class="sobre-feat">
+            <svg class="sobre-feat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Excelência técnica comprovada</span>
+          </div>
+          <div class="sobre-feat">
+            <svg class="sobre-feat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Componentes de alta qualidade</span>
+          </div>
+          <div class="sobre-feat">
+            <svg class="sobre-feat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Parcerias de longo prazo</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MVV ===== -->
+<section id="missao" aria-label="Missão, visão e valores">
+  <div class="container">
+    <div class="sec-header sec-header--light reveal">
+      <span class="section-tag section-tag--light">Quem somos</span>
+      <h2>Missão, visão e valores</h2>
+      <p>Os pilares que guiam cada projeto, cada entrega e cada relacionamento da Aliar.</p>
+    </div>
+
+    <div class="mv-cards">
+      <div class="mv-card reveal">
+        <svg class="mv-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/>
+        </svg>
+        <h3>Missão</h3>
+        <p>Garantir a máxima precisão, confiabilidade e eficiência dos processos industriais e de engenharia de nossos clientes, fornecendo soluções em instrumentação com excelência técnica e atendimento personalizado.</p>
+      </div>
+      <div class="mv-card reveal">
+        <svg class="mv-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+        </svg>
+        <h3>Visão</h3>
+        <p>Ser reconhecida como a principal parceira estratégica em instrumentação e engenharia do mercado, destacando-se pela inovação tecnológica, qualidade técnica incontestável e solidez nos relacionamentos.</p>
+      </div>
+    </div>
+
+    <p class="valores-title">Nossos valores</p>
+    <div class="valores-grid">
+      <div class="valor-card reveal">
+        <svg class="valor-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 2l2 7h7l-5.5 4 2 7L12 16l-5.5 4 2-7L3 9h7z"/>
+        </svg>
+        <h4>Precisão e rigor técnico</h4>
+        <p>Compromisso absoluto com a exatidão e as normas técnicas em cada detalhe.</p>
+      </div>
+      <div class="valor-card reveal">
+        <svg class="valor-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/>
+        </svg>
+        <h4>Parceria e conectividade</h4>
+        <p>Relacionamentos de longo prazo baseados em confiança e colaboração mútua.</p>
+      </div>
+      <div class="valor-card reveal">
+        <svg class="valor-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        <h4>Integridade e transparência</h4>
+        <p>Ética e clareza em todas as negociações, relatórios e serviços prestados.</p>
+      </div>
+      <div class="valor-card reveal">
+        <svg class="valor-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>
+        </svg>
+        <h4>Inovação e melhoria contínua</h4>
+        <p>Busca constante por novas tecnologias e aprimoramento técnico da equipe.</p>
+      </div>
+      <div class="valor-card reveal">
+        <svg class="valor-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+        </svg>
+        <h4>Responsabilidade e segurança</h4>
+        <p>Processos e serviços nos mais altos padrões de segurança e respeito ao meio ambiente.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRODUTOS ===== -->
+<section id="produtos" aria-label="Linha de produtos">
+  <div class="container">
+    <div class="sec-header reveal">
+      <span class="section-tag">Linha de produtos</span>
+      <h2>Materiais de instrumentação industrial</h2>
+      <p>Fornecemos os principais equipamentos e componentes para controle e monitoramento de processos industriais com precisão e qualidade.</p>
+    </div>
+    <div class="produtos-grid">
+
+      <div class="produto-card reveal">
+        <div class="prod-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M14 14.76V3.5a2.5 2.5 0 00-5 0v11.26a4.5 4.5 0 105 0z"/>
+          </svg>
+        </div>
+        <h3>Sensores de temperatura</h3>
+        <p>Sensores de alta precisão para monitoramento e controle de temperatura em processos industriais contínuos.</p>
+      </div>
+
+      <div class="produto-card reveal">
+        <div class="prod-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/>
+          </svg>
+        </div>
+        <h3>Controladores de processo</h3>
+        <p>Controladores PID e avançados para regulação precisa de variáveis em processos automatizados.</p>
+      </div>
+
+      <div class="produto-card reveal">
+        <div class="prod-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>
+          </svg>
+        </div>
+        <h3>Sistemas de supervisão</h3>
+        <p>Soluções SCADA e sistemas de supervisão para monitoramento e gestão integrada de plantas industriais.</p>
+      </div>
+
+      <div class="produto-card reveal">
+        <div class="prod-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"/>
+          </svg>
+        </div>
+        <h3>Válvulas proporcionais</h3>
+        <p>Válvulas de controle proporcional para regulação precisa de fluxo de fluidos em sistemas de processo.</p>
+      </div>
+
+      <div class="produto-card reveal">
+        <div class="prod-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/>
+          </svg>
+        </div>
+        <h3>Transmissores de pressão</h3>
+        <p>Transmissores para medição e transmissão de sinais de pressão diferencial, manométrica e absoluta.</p>
+      </div>
+
+      <div class="produto-card reveal">
+        <div class="prod-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 2a10 10 0 000 20"/><path d="M12 2c-2.8 2.8-4 6-4 10s1.2 7.2 4 10"/><path d="M2 12h10"/>
+          </svg>
+        </div>
+        <h3>Transmissores de temp. e umidade</h3>
+        <p>Instrumentos combinados para medição simultânea de temperatura e umidade relativa com alta precisão.</p>
+      </div>
+
+      <div class="produto-card reveal">
+        <div class="prod-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/>
+          </svg>
+        </div>
+        <h3>Materiais de instrumentação</h3>
+        <p>Amplo portfólio de componentes e acessórios para controle de processo: tubings, conexões, suportes e mais.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVIÇOS ===== -->
+<section id="servicos" aria-label="Serviços especializados">
+  <div class="container">
+    <div class="sec-header sec-header--light reveal">
+      <span class="section-tag section-tag--light">Serviços especializados</span>
+      <h2>Soluções técnicas integradas</h2>
+      <p>Por meio de nossa parceira <strong style="color:rgba(255,255,255,0.85)">Germano Serviços Industriais Ltda</strong>, oferecemos serviços especializados para complementar nossas soluções em instrumentação.</p>
+    </div>
+    <div class="servicos-grid">
+
+      <div class="servico-card reveal">
+        <div class="serv-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <h3>Refrigeração industrial</h3>
+        <p>Projeto, instalação e manutenção de sistemas de refrigeração industrial para processos que exigem controle rigoroso de temperatura.</p>
+        <span class="serv-partner">Via Germano Serviços Industriais</span>
+      </div>
+
+      <div class="servico-card reveal">
+        <div class="serv-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6v6H9z"/><path d="M9 3v6M15 3v6M9 15v6M15 15v6M3 9h6M15 9h6M3 15h6M15 15h6"/>
+          </svg>
+        </div>
+        <h3>Câmaras climáticas</h3>
+        <p>Montagem e calibração de câmaras climáticas para ensaios de temperatura e umidade conforme normas técnicas nacionais e internacionais.</p>
+        <span class="serv-partner">Via Germano Serviços Industriais</span>
+      </div>
+
+      <div class="servico-card reveal">
+        <div class="serv-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 7h6M9 12h6M9 17h4"/>
+          </svg>
+        </div>
+        <h3>Montagem de painel e controle</h3>
+        <p>Desenvolvimento, montagem e comissionamento de painéis elétricos de controle industrial, integrando instrumentação e automação.</p>
+        <span class="serv-partner">Via Germano Serviços Industriais</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== MERCADOS ===== -->
+<section id="mercados" aria-label="Mercados de atuação">
+  <div class="container">
+    <div class="sec-header sec-header--light reveal">
+      <span class="section-tag section-tag--light">Setores industriais</span>
+      <h2>Mercados que atendemos</h2>
+      <p>Nossa experiência abrange os segmentos mais exigentes da indústria brasileira, garantindo soluções precisas para cada realidade produtiva.</p>
+    </div>
+    <div class="mercados-grid">
+
+      <div class="mercado-item reveal">
+        <svg class="mercado-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/>
+        </svg>
+        <span>Químico</span>
+      </div>
+
+      <div class="mercado-item reveal">
+        <svg class="mercado-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/>
+        </svg>
+        <span>Plásticos</span>
+      </div>
+
+      <div class="mercado-item reveal">
+        <svg class="mercado-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M12 22s-8-4.5-8-11.8A8 8 0 0112 2a8 8 0 018 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/>
+        </svg>
+        <span>Farmacêutico</span>
+      </div>
+
+      <div class="mercado-item reveal">
+        <svg class="mercado-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M8 3h8a1 1 0 011 1v2a6 6 0 01-6 6 6 6 0 01-6-6V4a1 1 0 011-1z"/><path d="M12 12v9M8 21h8"/>
+        </svg>
+        <span>Cosmético</span>
+      </div>
+
+      <div class="mercado-item reveal">
+        <svg class="mercado-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M20 17.58A5 5 0 0018 8h-1.26A8 8 0 104 16.25"/><path d="M8 16h.01M12 14h.01M16 16h.01"/>
+        </svg>
+        <span>Climatização</span>
+      </div>
+
+      <div class="mercado-item reveal">
+        <svg class="mercado-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/>
+        </svg>
+        <span>Alimentício</span>
+      </div>
+
+      <div class="mercado-item reveal">
+        <svg class="mercado-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/>
+        </svg>
+        <span>Automotivo</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTATO ===== -->
+<section id="contato" aria-label="Contato">
+  <div class="container">
+    <div class="sec-header reveal">
+      <span class="section-tag">Fale com a gente</span>
+      <h2>Entre em contato</h2>
+      <p>Nossa equipe está pronta para atendê-lo com agilidade e expertise técnica. Envie sua mensagem ou visite-nos em Curitiba.</p>
+    </div>
+    <div class="contato-grid">
+      <div class="contato-info">
+        <div class="c-items">
+          <div class="c-item reveal">
+            <div class="c-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+            <div>
+              <span class="c-label">Endereço</span>
+              <span class="c-val">
+                Rua Rosa Dalarmi, 168
+                <small>Campo Comprido — Curitiba/PR</small>
+              </span>
+            </div>
+          </div>
+          <div class="c-item reveal">
+            <div class="c-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/>
+              </svg>
+            </div>
+            <div>
+              <span class="c-label">E-mail</span>
+              <span class="c-val">
+                <a href="mailto:bruna@aliarengenharia.com.br">bruna@aliarengenharia.com.br</a>
+              </span>
+            </div>
+          </div>
+          <div class="c-item reveal">
+            <div class="c-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+            </div>
+            <div>
+              <span class="c-label">Horário de atendimento</span>
+              <span class="c-val">
+                Segunda a quinta: 07:40 – 12:00 / 13:30 – 17:10
+                <small>Sexta: 07:40 – 12:00 / 13:30 – 17:00</small>
+              </span>
+            </div>
+          </div>
+          <div class="c-item reveal">
+            <div class="c-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+              </svg>
+            </div>
+            <div>
+              <span class="c-label">Instagram</span>
+              <span class="c-val">
+                <a href="https://www.instagram.com/aliar.engenharia" target="_blank" rel="noopener">@aliar.engenharia</a>
+              </span>
+            </div>
+          </div>
+        </div>
+        <div class="contato-social" style="margin-top:28px;">
+          <a href="https://wa.me/5541999999999" class="social-link" target="_blank" rel="noopener">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+            WhatsApp
+          </a>
+          <a href="mailto:bruna@aliarengenharia.com.br" class="social-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/>
+            </svg>
+            E-mail
+          </a>
+        </div>
+      </div>
+      <div class="contato-map reveal">
+        <iframe
+          src="https://maps.google.com/maps?q=Rua+Rosa+Dalarmi%2C+168%2C+Campo+Comprido%2C+Curitiba%2C+PR&output=embed"
+          title="Localização da Aliar Instrumentação Industrial"
+          width="100%" height="460"
+          style="border:0;" allowfullscreen loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer id="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="logo.png" alt="Logo Aliar Instrumentação Industrial">
+        <p>Soluções em instrumentação industrial com excelência técnica e o melhor atendimento desde 1986.</p>
+        <p style="margin-top:12px;">CNPJ: 00.975.365/0001-31</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Navegação</h4>
+          <a href="#inicio">Início</a>
+          <a href="#sobre">Sobre</a>
+          <a href="#produtos">Produtos</a>
+          <a href="#servicos">Serviços</a>
+          <a href="#mercados">Mercados</a>
+          <a href="#contato">Contato</a>
+        </div>
+        <div class="footer-col">
+          <h4>Contato</h4>
+          <a href="mailto:bruna@aliarengenharia.com.br">bruna@aliarengenharia.com.br</a>
+          <a href="https://www.instagram.com/aliar.engenharia" target="_blank" rel="noopener">@aliar.engenharia</a>
+          <p style="margin-top:10px;">Rua Rosa Dalarmi, 168<br>Campo Comprido — Curitiba/PR</p>
+        </div>
+        <div class="footer-col">
+          <h4>Mercados</h4>
+          <p>Químico · Plásticos · Farmacêutico · Cosmético · Climatização · Alimentício · Automotivo</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2026 Aliar Instrumentação Industrial. Todos os direitos reservados.</span>
+      <span class="footer-copy">Curitiba/PR · Fundada em 1986</span>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp flutuante -->
+<!-- TODO: substituir 5541999999999 pelo número real de WhatsApp -->
+<a id="wa-float" href="https://wa.me/5541999999999" target="_blank" rel="noopener" aria-label="Fale conosco pelo WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<div id="cursor-glow" aria-hidden="true"></div>
+
+<!-- Rodapé MonteSite - Atualização Automática -->
+<div id="montesite-footer-badge"></div>
+<script src="https://vaabpicspdbolvutnscp.supabase.co/functions/v1/get-footer-iframe"></script>
+
+<script>
+  var isHover = window.matchMedia('(hover: hover)').matches;
+
+  // ── Header scroll shadow ──
+  var header = document.getElementById('header');
+  window.addEventListener('scroll', function() {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  }, { passive: true });
+
+  // ── Mobile menu ──
+  var toggle = document.getElementById('menu-toggle');
+  var mobileMenu = document.getElementById('mobile-menu');
+  toggle.addEventListener('click', function() {
+    var open = mobileMenu.classList.toggle('open');
+    toggle.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', open);
+    mobileMenu.setAttribute('aria-hidden', !open);
+  });
+  mobileMenu.querySelectorAll('.nav-link').forEach(function(link) {
+    link.addEventListener('click', function() {
+      mobileMenu.classList.remove('open');
+      toggle.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+      mobileMenu.setAttribute('aria-hidden', 'true');
+    });
+  });
+
+  // ── Active nav on scroll ──
+  var sections = document.querySelectorAll('section[id]');
+  var navLinks = document.querySelectorAll('.nav .nav-link');
+  var navObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        navLinks.forEach(function(l) { l.classList.remove('active'); });
+        var active = document.querySelector('.nav .nav-link[href="#' + entry.target.id + '"]');
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-45% 0px -45% 0px' });
+  sections.forEach(function(s) { navObserver.observe(s); });
+
+  // ── Reveal escalonado para grids ──
+  var staggerGrids = ['.produtos-grid', '.servicos-grid', '.valores-grid', '.mercados-grid', '.mv-cards', '.sobre-features'];
+  var staggerObs = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (!entry.isIntersecting) return;
+      Array.from(entry.target.querySelectorAll('.reveal')).forEach(function(item, i) {
+        setTimeout(function() { item.classList.add('visible'); }, i * 88);
+      });
+      staggerObs.unobserve(entry.target);
+    });
+  }, { threshold: 0.07 });
+  staggerGrids.forEach(function(sel) {
+    var el = document.querySelector(sel);
+    if (el) staggerObs.observe(el);
+  });
+
+  // ── Reveal geral (elementos fora de grids) ──
+  var revealObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(function(el) { revealObserver.observe(el); });
+
+  // ── Stats counter com pop ──
+  var statsObs = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (!entry.isIntersecting) return;
+      entry.target.querySelectorAll('.stat-num[data-target]').forEach(function(el) {
+        if (el.dataset.counted) return;
+        el.dataset.counted = '1';
+        var target = parseInt(el.dataset.target, 10);
+        var suffix = el.dataset.suffix || '';
+        var duration = 1500;
+        var start = performance.now();
+        (function step(now) {
+          var t = Math.min((now - start) / duration, 1);
+          var ease = 1 - Math.pow(1 - t, 3);
+          el.textContent = Math.round(ease * target) + suffix;
+          if (t < 1) { requestAnimationFrame(step); }
+          else { el.classList.add('counted'); }
+        })(start);
+      });
+      statsObs.unobserve(entry.target);
+    });
+  }, { threshold: 0.6 });
+  var statsBar = document.querySelector('.hero-stats');
+  if (statsBar) statsObs.observe(statsBar);
+
+  // ── Paralaxe nas seções com bg-image ──
+  var parallaxSections = [
+    { el: document.getElementById('inicio'),   factor: 0.18, base: '40%' },
+    { el: document.getElementById('missao'),   factor: 0.14, base: '55%' },
+    { el: document.getElementById('servicos'), factor: 0.14, base: '50%' },
+    { el: document.getElementById('mercados'), factor: 0.14, base: '50%' },
+  ];
+  function runParallax() {
+    parallaxSections.forEach(function(p) {
+      if (!p.el) return;
+      var offset = p.el.getBoundingClientRect().top * p.factor;
+      p.el.style.backgroundPositionY = 'calc(' + p.base + ' + ' + offset + 'px)';
+    });
+  }
+  window.addEventListener('scroll', runParallax, { passive: true });
+  runParallax();
+
+  // ── Cursor glow ──
+  var glow = document.getElementById('cursor-glow');
+  if (!glow || !isHover) {
+    if (glow) glow.style.display = 'none';
+  } else {
+    window.addEventListener('mousemove', function(e) {
+      glow.style.left = e.clientX + 'px';
+      glow.style.top  = e.clientY + 'px';
+    }, { passive: true });
+  }
+
+  // ── 3D card tilt em produto e serviço ──
+  if (isHover) {
+    document.querySelectorAll('.produto-card, .servico-card').forEach(function(card) {
+      card.addEventListener('mouseenter', function() { card.style.transition = 'none'; });
+      card.addEventListener('mousemove', function(e) {
+        var r = card.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width  - 0.5;
+        var y = (e.clientY - r.top)  / r.height - 0.5;
+        card.style.transform = 'perspective(800px) rotateX(' + (-y * 6) + 'deg) rotateY(' + (x * 6) + 'deg) translateY(-5px)';
+      });
+      card.addEventListener('mouseleave', function() {
+        card.style.transition = 'transform 0.48s cubic-bezier(0.2,0.6,0.4,1), box-shadow 0.22s, border-color 0.22s';
+        card.style.transform = '';
+        setTimeout(function() { card.style.transition = ''; }, 500);
+      });
+    });
+  }
+
+  // ── Botões magnéticos ──
+  if (isHover) {
+    document.querySelectorAll('.btn-blue, .btn-outline-blue, .btn-outline-white').forEach(function(btn) {
+      if (btn.id === 'wa-float') return;
+      btn.addEventListener('mouseenter', function() { btn.style.transition = 'none'; });
+      btn.addEventListener('mousemove', function(e) {
+        var r = btn.getBoundingClientRect();
+        var x = (e.clientX - r.left - r.width  / 2) * 0.30;
+        var y = (e.clientY - r.top  - r.height / 2) * 0.30;
+        btn.style.transform = 'translate(' + x + 'px, ' + y + 'px)';
+      });
+      btn.addEventListener('mouseleave', function() {
+        btn.style.transition = 'transform 0.48s cubic-bezier(0.2,0.6,0.4,1), background 0.22s, color 0.22s, border-color 0.22s, box-shadow 0.22s';
+        btn.style.transform = '';
+        setTimeout(function() { btn.style.transition = ''; }, 500);
+      });
+    });
+  }
+
+  // ── Montesite badge: posição estática ──
+  var badge = document.getElementById('montesite-footer-badge');
+  if (badge) {
+    var mo = new MutationObserver(function() {
+      var el = badge.querySelector('[style]');
+      if (el) { el.style.position = 'static'; el.style.bottom = 'auto'; }
+    });
+    mo.observe(badge, { childList: true, subtree: true });
+  }
+</script>
+</body>
+</html>
